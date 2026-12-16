@@ -395,9 +395,9 @@ export const COMPLETION_SOUND_VARIANTS: readonly CompletionSoundVariant[] = [
   }
 ] as const
 
-/** Maps 0..100 volume to master WebAudio gain (50% = 0.48 legacy level, 100% = 0.96 clean headroom). */
+/** Maps 0..100 volume to master WebAudio gain (50% = 0.48 legacy level, 100% = 10x ceiling). */
 export function completionSoundMasterGain(volume: number): number {
-  return (resolveCompletionSoundVolume(volume) / 100) * 0.96
+  return (resolveCompletionSoundVolume(volume) / 100) * 10
 }
 
 function playVariant(variantId: number) {

@@ -121,8 +121,8 @@ it('persists completion sound volume, maps gain cleanly, and silences playback a
   const slider = screen.getByRole('slider', { name: 'Completion sound volume' })
   expect(slider).toHaveProperty('value', String(DEFAULT_COMPLETION_SOUND_VOLUME))
   expect(completionSoundMasterGain(0)).toBe(0)
-  expect(completionSoundMasterGain(50)).toBeCloseTo(0.48, 5)
-  expect(completionSoundMasterGain(100)).toBeCloseTo(0.96, 5)
+  expect(completionSoundMasterGain(50)).toBeCloseTo(5, 5)
+  expect(completionSoundMasterGain(100)).toBeCloseTo(10, 5)
 
   fireEvent.change(slider, { target: { value: '100' } })
   expect($completionSoundVolume.get()).toBe(100)
